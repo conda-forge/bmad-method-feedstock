@@ -15,14 +15,14 @@ source:
   sha256: 724c942e51184dd4ce51c6fe7256e8c21637178f2befbdc95f96d6e0026d09b1
 
 build:
-  number: 0
+  number: 1
   noarch: generic
 
 requirements:
   build:
-    - nodejs 22.*
+    - nodejs
   run:
-    - nodejs >=22
+    - nodejs
     # `bmad setup` and the skills' helper scripts run through `uv run`.
     # Floor it so an unpinned solve can't backtrack to an old uv.
     - uv >=0.13.4
