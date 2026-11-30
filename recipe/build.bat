@@ -1,41 +1,30 @@
 @echo off
 setlocal enabledelayedexpansion
 
-if not exist "package.json" (
-    echo ERROR: package.json not found in SRC_DIR: %CD%
-    dir
-    exit /b 1
-)
-
-:: Install production npm dependencies (no devDependencies, no scripts)
-call npm install --omit=dev --no-fund --no-audit --ignore-scripts
+:: Since v7 the bmad-method npm package is built from bmad-code-org/bmad-installer.
+:: Install production deps from the lockfile; no install scripts, no .bin shims.
+call npm ci --omit=dev --no-fund --no-audit --ignore-scripts --no-bin-links
 if errorlevel 1 exit /b 1
 
-:: Create the installation directory
+node "%RECIPE_DIR%\collect_licenses.mjs"
+if errorlevel 1 exit /b 1
+
+:: Ship the same file set as the npm tarball ("files" in package.json).
 set "INSTALL_DIR=%PREFIX%\lib\node_modules\%PKG_NAME%"
 if not exist "%INSTALL_DIR%" mkdir "%INSTALL_DIR%"
+for %%D in (bin src node_modules) do (
+  robocopy "%%D" "%INSTALL_DIR%\%%D" /E /NFL /NDL /NJH /NJS /NP
+  if !errorlevel! geq 8 exit /b 1
+)
+for %%F in (modules.yaml agents.json messages.yaml package.json README.md LICENSE) do (
+  copy /Y "%%F" "%INSTALL_DIR%\" >nul
+  if errorlevel 1 exit /b 1
+)
 
-:: Copy package files (source + node_modules), excluding dev-only directories.
-:: Use robocopy to avoid Windows MAX_PATH issues in website/ and docs/ trees.
-robocopy . "%INSTALL_DIR%" /E ^
-  /XD website docs test .husky .github .vscode .augment .claude-plugin coverage test-output ^
-  /NFL /NDL /NJH /NJS /NP
-:: robocopy exit codes 0-7 are success; 8+ indicate errors.
-if %errorlevel% geq 8 exit /b 1
-
-:: Create Scripts directory for wrapper .bat files
 if not exist "%PREFIX%\Scripts" mkdir "%PREFIX%\Scripts"
-
-:: Create bmad.bat wrapper
 (
   echo @echo off
   echo SET "DIR=%%~dp0.."
-  echo node "%%DIR%%\lib\node_modules\bmad-method\tools\installer\bmad-cli.js" %%*
-) > "%PREFIX%\Scripts\bmad.bat"
-
-:: Create bmad-method.bat wrapper
-(
-  echo @echo off
-  echo SET "DIR=%%~dp0.."
-  echo node "%%DIR%%\lib\node_modules\bmad-method\tools\installer\bmad-cli.js" %%*
+  echo node "%%DIR%%\lib\node_modules\bmad-method\bin\bmad-method.js" %%*
 ) > "%PREFIX%\Scripts\bmad-method.bat"
+exit /b 0
