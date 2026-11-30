@@ -5,19 +5,20 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/bmad-method-fee
 
 Home: https://github.com/bmad-code-org/BMAD-METHOD
 
-Package license: MIT
+Package license: MIT AND Apache-2.0 AND ISC AND BlueOak-1.0.0
 
-Summary: AI-powered agile development framework with specialized AI agent personas for the full software development lifecycle
+Summary: Installer for the BMad Method AI-driven agile development skills
 
-Development: https://github.com/bmad-code-org/BMAD-METHOD
+Development: https://github.com/bmad-code-org/bmad-installer
 
-Documentation: https://bmad.io/
+Documentation: https://docs.bmad-method.org/
 
 BMAD-METHOD (Breakthrough Method for Agile AI-driven Development) is an
-AI-driven agile development framework providing 12+ specialized AI agent
-personas (architect, developer, product manager, QA, etc.) and structured
-workflows across the full software development lifecycle. It supports
-scale-adaptive intelligence for projects from bug fixes to enterprise systems.
+AI-driven agile development framework shipped as Agent Skills: specialized
+agent personas (analyst, PM, architect, developer, UX, and more) and
+structured workflows across the full software development lifecycle.
+This package provides the `bmad-method` installer, which installs, updates,
+and checks BMad modules in a project through the bundled skills CLI.
 
 Current build status
 ====================
