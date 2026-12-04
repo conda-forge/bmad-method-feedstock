@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: bmad-method
-  version: "7.1.0"
+  version: "7.2.0"
 
 package:
   name: ${{ name }}
@@ -12,10 +12,10 @@ source:
   # Since v7 the bmad-method npm package lives in bmad-installer; the
   # BMAD-METHOD repo now only holds the skills that this installer fetches.
   url: https://github.com/bmad-code-org/bmad-installer/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 724c942e51184dd4ce51c6fe7256e8c21637178f2befbdc95f96d6e0026d09b1
+  sha256: 9a704286f847465380ee2918ea2d8c3e9a101459561ce0f9a677f972eb5bc5e5
 
 build:
-  number: 1
+  number: 0
   noarch: generic
 
 requirements:
