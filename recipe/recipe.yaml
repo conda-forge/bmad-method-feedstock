@@ -16,7 +16,7 @@ source:
   sha256: 825b62685ac2390a7e413a13cb3e165c64b9f4e2ffdd828fe660ddfb876e3e39
 
 build:
-  number: 0
+  number: 1
   noarch: generic
 
 requirements:
@@ -27,6 +27,11 @@ requirements:
     # `bmad setup` and the skills' helper scripts run through `uv run`.
     # Floor it so an unpinned solve can't backtrack to an old uv.
     - uv >=0.13.4
+    # `uv run` needs an interpreter for those scripts. With none in the
+    # environment it downloads one from GitHub.
+    - python >=3.11
+    # The bundled skills CLI fetches each module with `git clone`.
+    - git
     - if: unix
       then:
         - __unix
@@ -36,14 +41,42 @@ requirements:
 
 tests:
   - script:
-      - bmad-method --help
-      - bmad-method --version
-      - uv --version
+      env:
+        BMAD_EXPECTED_VERSION: ${{ version }}
+      content:
+        - if: unix
+          then:
+            - bmad-method --help
+            - bmad-method --version
+            - bmad-install-all --help
+            - bmad-install-all --dry-run
+          else:
+            - call bmad-method --help
+            - call bmad-method --version
+            - call bmad-install-all --help
+            - call bmad-install-all --dry-run
+        - node --test run_test.mjs
+        - uv --version
+    files:
+      recipe:
+        - run_test.mjs
   - package_contents:
       files:
         - lib/node_modules/bmad-method/bin/bmad-method.js
+        - lib/node_modules/bmad-method/bin/bmad-install-all.mjs
+        - lib/node_modules/bmad-method/package.json
         - lib/node_modules/bmad-method/modules.yaml
+        - lib/node_modules/bmad-method/agents.json
+        - lib/node_modules/bmad-method/messages.yaml
+        - lib/node_modules/bmad-method/src/cli.js
         - lib/node_modules/bmad-method/node_modules/skills/bin/cli.mjs
+        - if: unix
+          then:
+            - bin/bmad-method
+            - bin/bmad-install-all
+          else:
+            - Scripts/bmad-method.bat
+            - Scripts/bmad-install-all.bat
 
 about:
   homepage: https://github.com/bmad-code-org/BMAD-METHOD
@@ -59,6 +92,13 @@ about:
     structured workflows across the full software development lifecycle.
     This package provides the `bmad-method` installer, which installs, updates,
     and checks BMad modules in a project through the bundled skills CLI.
+    It also provides `bmad-install-all`, which installs every BMad module in
+    one run. Pick the coding agents with `-t`, for example
+    `bmad-install-all -t claude-code,devin,universal` (inside a pixi project,
+    prefix it with `pixi run`). `universal` is the `.agents/skills` folder that
+    Cursor, Codex, Gemini CLI, GitHub Copilot, Antigravity and other agents
+    share. Without `-t` it installs for every agent that
+    `bmad-method --list-tools` prints.
   documentation: https://docs.bmad-method.org
   repository: https://github.com/bmad-code-org/bmad-installer
 
