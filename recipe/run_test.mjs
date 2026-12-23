@@ -2,10 +2,10 @@
 //   node --test run_test.mjs
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { delimiter, isAbsolute, join, relative } from 'node:path'
 import { test } from 'node:test'
 
 const prefix = process.env.CONDA_PREFIX ?? process.env.PREFIX
@@ -33,6 +33,18 @@ test('the CLI reports the packaged version', () => {
 test('node satisfies the engines floor of package.json', () => {
   const floor = Number(/(\d+)/.exec(pkg.engines.node)[1])
   assert.ok(Number(process.versions.node.split('.')[0]) >= floor, `node ${process.versions.node} < ${pkg.engines.node}`)
+})
+
+test('git and python come with this environment', () => {
+  // The skills CLI runs `git clone`, and `uv run` needs an interpreter. A copy
+  // elsewhere on the machine does not count: the package has to bring its own.
+  const names = (tool) => (process.platform === 'win32' ? ['.exe', '.cmd', '.bat'].map((ext) => tool + ext) : [tool])
+  const inPrefix = (dir) => !relative(prefix, dir).startsWith('..') && !isAbsolute(relative(prefix, dir))
+  const pathDirs = process.env.PATH.split(delimiter).filter((dir) => dir && inPrefix(dir))
+  for (const tool of ['git', 'python']) {
+    const found = pathDirs.some((dir) => names(tool).some((name) => existsSync(join(dir, name))))
+    assert.ok(found, `${tool} is not on PATH inside ${prefix}`)
+  }
 })
 
 test('status runs offline in an empty project and writes nothing', () => {

@@ -27,6 +27,11 @@ requirements:
     # `bmad setup` and the skills' helper scripts run through `uv run`.
     # Floor it so an unpinned solve can't backtrack to an old uv.
     - uv >=0.13.4
+    # `uv run` needs an interpreter for those scripts. With none in the
+    # environment it downloads one from GitHub.
+    - python >=3.11
+    # The bundled skills CLI fetches each module with `git clone`.
+    - git
     - if: unix
       then:
         - __unix
