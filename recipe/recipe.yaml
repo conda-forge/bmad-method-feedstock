@@ -36,25 +36,42 @@ requirements:
 
 tests:
   - script:
-      - if: unix
-        then:
-          - bmad-method --help
-          - bmad-method --version
-          - bmad-install-all --help
-          - bmad-install-all --dry-run
-        else:
-          - call bmad-method --help
-          - call bmad-method --version
-          - call bmad-install-all --help
-          - call bmad-install-all --dry-run
-      - uv --version
+      env:
+        BMAD_EXPECTED_VERSION: ${{ version }}
+      content:
+        - if: unix
+          then:
+            - bmad-method --help
+            - bmad-method --version
+            - bmad-install-all --help
+            - bmad-install-all --dry-run
+          else:
+            - call bmad-method --help
+            - call bmad-method --version
+            - call bmad-install-all --help
+            - call bmad-install-all --dry-run
+        - node --test run_test.mjs
+        - uv --version
+    files:
+      recipe:
+        - run_test.mjs
   - package_contents:
       files:
         - lib/node_modules/bmad-method/bin/bmad-method.js
         - lib/node_modules/bmad-method/bin/bmad-install-all.mjs
+        - lib/node_modules/bmad-method/package.json
         - lib/node_modules/bmad-method/modules.yaml
         - lib/node_modules/bmad-method/agents.json
+        - lib/node_modules/bmad-method/messages.yaml
+        - lib/node_modules/bmad-method/src/cli.js
         - lib/node_modules/bmad-method/node_modules/skills/bin/cli.mjs
+        - if: unix
+          then:
+            - bin/bmad-method
+            - bin/bmad-install-all
+          else:
+            - Scripts/bmad-method.bat
+            - Scripts/bmad-install-all.bat
 
 about:
   homepage: https://github.com/bmad-code-org/BMAD-METHOD
