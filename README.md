@@ -19,6 +19,13 @@ agent personas (analyst, PM, architect, developer, UX, and more) and
 structured workflows across the full software development lifecycle.
 This package provides the `bmad-method` installer, which installs, updates,
 and checks BMad modules in a project through the bundled skills CLI.
+It also provides `bmad-install-all`, which installs every BMad module in
+one run. Pick the coding agents with `-t`, for example
+`bmad-install-all -t claude-code,devin,universal` (inside a pixi project,
+prefix it with `pixi run`). `universal` is the `.agents/skills` folder that
+Cursor, Codex, Gemini CLI, GitHub Copilot, Antigravity and other agents
+share. Without `-t` it installs for every agent that
+`bmad-method --list-tools` prints.
 
 Current build status
 ====================
