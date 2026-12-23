@@ -1,8 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 schema_version: 1
 
 context:
   name: bmad-method
-  version: "7.2.1"
+  version: "7.3.0"
 
 package:
   name: ${{ name }}
@@ -12,7 +13,7 @@ source:
   # Since v7 the bmad-method npm package lives in bmad-installer; the
   # BMAD-METHOD repo now only holds the skills that this installer fetches.
   url: https://github.com/bmad-code-org/bmad-installer/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 48af64817d826658a46c20310b147d8fdd19a85297ed41564805e7e57da2aec2
+  sha256: 825b62685ac2390a7e413a13cb3e165c64b9f4e2ffdd828fe660ddfb876e3e39
 
 build:
   number: 0
