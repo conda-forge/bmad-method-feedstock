@@ -12,7 +12,7 @@ source:
   # Since v7 the bmad-method npm package lives in bmad-installer; the
   # BMAD-METHOD repo now only holds the skills that this installer fetches.
   url: https://github.com/bmad-code-org/bmad-installer/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  sha256: 825b62685ac2390a7e413a13cb3e165c64b9f4e2ffdd828fe660ddfb876e3e39
 
 build:
   number: 0
