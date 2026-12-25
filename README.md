@@ -27,6 +27,26 @@ Cursor, Codex, Gemini CLI, GitHub Copilot, Antigravity and other agents
 share. Without `-t` it installs for every agent that
 `bmad-method --list-tools` prints.
 
+Commands for a new repository, inside a pixi project (`pixi init`):
+
+    pixi add bmad-method bmad-loop bmad-eval-quality textual pyte rich tomlkit
+
+Then use one of these.
+
+The newest skills, from the default branch of each module:
+
+    pixi run bmad-install-all -t claude-code,devin,universal --no-telemetry
+
+Released skills, the same files on every install. Take this one if you run
+`bmad-loop`: its loop skills are those of the bmad-loop 0.13.2 program.
+
+    pixi run bmad-method install -m "core-tools#v7.3.0,method#v7.3.0,toolsmith#v7.3.0,creative#v7.3.0,founder#v7.3.0,tea#v4.10.3,bmad-code-org/bmad-loop/src/bmad_loop/data/skills#v0.13.2" -t claude-code,devin,universal -y --no-telemetry
+
+`bmad-install-all --pinned -t claude-code,devin,universal --no-telemetry` is
+the short form of the second command. Both download the skills from GitHub.
+Then ask your coding agent to run `bmad setup`. The packages `textual`,
+`pyte`, `rich` and `tomlkit` are for the dashboard, `bmad-loop tui`.
+
 Current build status
 ====================
 
