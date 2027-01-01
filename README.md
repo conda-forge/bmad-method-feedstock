@@ -21,31 +21,52 @@ This package provides the `bmad-method` installer, which installs, updates,
 and checks BMad modules in a project through the bundled skills CLI.
 It also provides `bmad-install-all`, which installs every BMad module in
 one run. Pick the coding agents with `-t`, for example
-`bmad-install-all -t claude-code,devin,universal` (inside a pixi project,
+`bmad-install-all -t claude-code,universal` (inside a pixi project,
 prefix it with `pixi run`). `universal` is the `.agents/skills` folder that
-Cursor, Codex, Gemini CLI, GitHub Copilot, Antigravity and other agents
-share. Without `-t` it installs for every agent that
+Cursor, Codex, Gemini CLI, GitHub Copilot, Antigravity, Devin and other
+agents share. Without `-t` it installs for every agent that
 `bmad-method --list-tools` prints.
 
-Commands for a new repository, inside a pixi project (`pixi init`):
+**Installing in a new repository**
 
-    pixi add bmad-method bmad-loop bmad-eval-quality textual pyte rich tomlkit
+    pixi init
 
-Then use one of these.
+**Installing the official BMad modules and programs**
 
-The newest skills, from the default branch of each module:
+    pixi add bmad-method bmad-loop bmad-eval-quality
+    pixi run bmad-install-all -t claude-code,universal --no-telemetry
 
-    pixi run bmad-install-all -t claude-code,devin,universal --no-telemetry
+This takes the newest of everything: the skills of each module and the
+`bmad-loop` program, from their default branches on GitHub. Add `--pinned` for
+released versions, the same files in every new repository. The ticket tree of BMad v7
+needs the newest `bmad-loop`; release 0.13.2 runs the plans of BMad v6.
 
-Released skills, the same files on every install. Take this one if you run
-`bmad-loop`: its loop skills are those of the bmad-loop 0.13.2 program.
+**Installing an optional module**
 
-    pixi run bmad-method install -m "core-tools#v7.3.0,method#v7.3.0,toolsmith#v7.3.0,creative#v7.3.0,founder#v7.3.0,tea#v4.10.3,bmad-code-org/bmad-loop/src/bmad_loop/data/skills#v0.13.2" -t claude-code,devin,universal -y --no-telemetry
+Skill Forge, at the release of its package:
 
-`bmad-install-all --pinned -t claude-code,devin,universal --no-telemetry` is
-the short form of the second command. Both download the skills from GitHub.
-Then ask your coding agent to run `bmad setup`. The packages `textual`,
-`pyte`, `rich` and `tomlkit` are for the dashboard, `bmad-loop tui`.
+    pixi add bmad-module-skill-forge
+    pixi run bmad-skill-forge-install -t claude-code,universal --no-telemetry
+
+Manticore, or any module that has no package, at a release tag, or at a full
+commit where it has no release:
+
+    pixi run bmad-method install -m "bmad-code-org/bmad-manticore/skills#v4.0.0" -t claude-code,universal -y --no-telemetry
+
+**Updating the official BMad modules and programs**
+
+    pixi update bmad-method bmad-loop bmad-eval-quality
+    pixi run bmad-install-all -t claude-code,universal --no-telemetry
+
+**Updating an optional module**
+
+    pixi update bmad-module-skill-forge
+    pixi run bmad-skill-forge-install -t claude-code,universal --no-telemetry
+
+For a module that has no package, run its install command with the newer tag or
+commit.
+
+After every install and update, ask your coding agent to run `bmad setup`.
 
 Current build status
 ====================
